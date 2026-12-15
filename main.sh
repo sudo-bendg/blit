@@ -31,6 +31,16 @@ if [ "$1" == "write" ]; then
     exit 0
 fi
 
+if [ "$1" == "compile" ]; then
+    BUILD_LOG_FILE="./.blit/buildLog_$TIMESTAMP"
+    touch "$BUILD_LOG_FILE"
+    for file in $(ls ./.blit/events/); do
+        cat "./.blit/events/$file" >> "$BUILD_LOG_FILE";
+        printf "\n" >> "$BUILD_LOG_FILE";
+    done
+    exit 0
+fi
+
 # log git fallback
 echo "git action:$USER:$@" > "./.blit/events/$TIMESTAMP"
 
