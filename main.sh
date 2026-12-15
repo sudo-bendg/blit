@@ -27,7 +27,7 @@ if [ "$1" == "write" ]; then
         echo "Aborting: empty message" >&2
         exit 1
     fi
-    echo "$msg" > "./.blit/events/$TIMESTAMP"
+    printf "## $TIMESTAMP\n\n>Message written by $USER\n\n$msg" > "./.blit/events/$TIMESTAMP"
     exit 0
 fi
 
@@ -38,7 +38,7 @@ if [ "$1" == "compile" ]; then
             IS_VERBOSE=1;
         fi
     fi
-    BUILD_LOG_FILE="./.blit/buildLog_$TIMESTAMP"
+    BUILD_LOG_FILE="./.blit/buildLog_$(echo $TIMESTAMP).md"
     touch "$BUILD_LOG_FILE"
     FILE_LIST="$(ls ./.blit/events/)"
 
