@@ -1,3 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+
 mkdir -p "./.blit"
 mkdir -p "./.blit/events"
 
@@ -13,6 +16,19 @@ if [ "$BLIT_OCCURRANCES" -eq 0 ]; then
 fi
 if [ "$BLIT_CONTENT_OCCURRANCES" -eq 0 ]; then
     echo ".blit/**/*" >> ./.gitignore
+fi
+
+if [ "$1" == "write" ]; then
+    tmp=$(mktemp)
+    trap 'rm -f "$tmp"' EXIT
+    ${EDITOR:-vim} "$tmp"
+    msg=$(grep -v '^#' "$tmp")
+    if [ -z "${msg//[[:space:]]/}" ]; then
+        echo "Aborting: empty message" >&2
+        exit 1
+    fi
+    echo "$msg" > "./.blit/events/$TIMESTAMP"
+    exit 0
 fi
 
 # log git fallback
