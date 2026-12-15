@@ -1,0 +1,3 @@
+mkdir -p "./.blit"
+
+git "$@"
