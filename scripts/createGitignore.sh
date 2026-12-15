@@ -1,10 +1,13 @@
 #!/bin/bash
+set -euo pipefail
 
-BLIT_OCCURRANCES="$(grep -x ".blit/" ./.gitignore | wc -l)"
-BLIT_CONTENT_OCCURRANCES="$(grep -x ".blit/**/*" ./.gitignore | wc -l)"
-if [ "$BLIT_OCCURRANCES" -eq 0 ]; then
-    echo ".blit/" >> ./.gitignore
-fi
-if [ "$BLIT_CONTENT_OCCURRANCES" -eq 0 ]; then
-    echo ".blit/**/*" >> ./.gitignore
+GITIGNORE="./.gitignore"
+
+touch "$GITIGNORE"
+
+if ! grep -Fxq ".blit/" "$GITIGNORE"; then
+    if [ -s "$GITIGNORE" ] && [ -n "$(tail -c 1 "$GITIGNORE")" ]; then
+        echo >> "$GITIGNORE"
+    fi
+    echo ".blit/" >> "$GITIGNORE"
 fi
