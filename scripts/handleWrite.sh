@@ -11,4 +11,4 @@ if [ -z "${msg//[[:space:]]/}" ]; then
     echo "Aborting: empty message" >&2
     exit 1
 fi
-printf "## $TIMESTAMP\n\n>Message written by $GIT_EMAIL\n\n$msg\n\n" > "./.blit/events/$TIMESTAMP"
+printf "## $TIMESTAMP\n\n>Message written by $GIT_EMAIL\n\n$msg\n" > "./.blit/events/$TIMESTAMP"
