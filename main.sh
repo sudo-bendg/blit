@@ -32,9 +32,22 @@ if [ "$1" == "write" ]; then
 fi
 
 if [ "$1" == "compile" ]; then
+    IS_VERBOSE=0
+    if [ $# -gt 1 ]; then
+        if [ "$2" == "--verbose" ] || [ "$2" == "-v" ]; then
+            IS_VERBOSE=1;
+        fi
+    fi
     BUILD_LOG_FILE="./.blit/buildLog_$TIMESTAMP"
     touch "$BUILD_LOG_FILE"
-    for file in $(ls ./.blit/events/); do
+    FILE_LIST="$(ls ./.blit/events/)"
+
+    # filter file list if not verbose
+    if [ "$IS_VERBOSE" -eq 0 ]; then
+        FILE_LIST="$(ls ./.blit/events/ | grep -v 'gitaction')"
+    fi
+
+    for file in $FILE_LIST; do
         cat "./.blit/events/$file" >> "$BUILD_LOG_FILE";
         printf "\n" >> "$BUILD_LOG_FILE";
     done
@@ -42,6 +55,6 @@ if [ "$1" == "compile" ]; then
 fi
 
 # log git fallback
-echo "git action:$USER:$@" > "./.blit/events/$TIMESTAMP"
+echo "git action:$USER:$@" > "./.blit/events/$(echo $TIMESTAMP)_gitaction"
 
 git "$@"
