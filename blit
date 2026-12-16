@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-"$ROOT/scripts/usage.sh" "$@"
+source "$ROOT/scripts/usage.sh"
 
 mkdir -p "./.blit"
 mkdir -p "./.blit/events"
