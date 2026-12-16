@@ -6,7 +6,9 @@ Usage: blit <command> [args]
 
 Commands:
   write                  Write a build log entry in \$EDITOR
-  compile [-v|--verbose] Compile entries into a build log (-v includes git actions)
+  compile [-v|--verbose] Compile entries into a build log, choosing which
+                         commit diffs to include (-v includes all git
+                         actions and full diffs)
   help                   Show this help
   <git command>          Run any other command through git and log it
 EOF
