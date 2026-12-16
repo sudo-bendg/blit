@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 source "$ROOT/scripts/usage.sh"
+source "$ROOT/scripts/version.sh"
 
 mkdir -p "./.blit"
 mkdir -p "./.blit/events"
