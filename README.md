@@ -5,7 +5,12 @@ Build logger is a tool to create build logs.
 ## Glossary
 
 - **Build Log** - A document designed to record thoughts and ideas during the building of a project
-- **blit** - **B**uild **L**og g**it** - the CLI tool which facilitates the creation of build logs. 
+- **blit** - **B**uild **L**og g**it** - the CLI tool which facilitates the creation of build logs.
+
+## Installation
+
+1. Clone the repo somewhere
+1. Add `<blit repo>` to your path
 
 ## Design
 
